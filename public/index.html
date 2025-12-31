@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abidrop - Local File Transfer</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <header>
+        <div class="logo">Abidrop</div>
+        <div class="status-badge" id="my-device-name">Connecting...</div>
+      </header>
+
+      <main class="radar-container" id="radar-area">
+        <!-- Radar concentric circles -->
+        <div class="radar-circle c1"></div>
+        <div class="radar-circle c2"></div>
+        <div class="radar-circle c3"></div>
+        <div class="radar-circle c4"></div>
+
+        <!-- Me (Center) -->
+        <div class="device-node self" id="my-node">
+          <div class="device-icon">
+            <svg
+              viewBox="0 0 24 24"
+              width="32"
+              height="32"
+              stroke="currentColor"
+              stroke-width="2"
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </div>
+          <div class="device-label">Me</div>
+        </div>
+
+        <!-- Peers will be injected here via JS -->
+        <!-- Example:
+            <div class="device-node peer" data-id="xyz">...</div> 
+            -->
+      </main>
+
+      <footer class="instructions">
+        <p>Discovered devices on your network will appear above.</p>
+        <p>Click a device to send a file.</p>
+      </footer>
+
+      <!-- Hidden input for file selection -->
+      <input type="file" id="file-input" style="display: none" multiple />
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast-container"></div>
+
+    <!-- Dialog for Incoming File -->
+    <div id="file-dialog-overlay" class="hidden">
+      <div class="dialog-box">
+        <h3>Incoming File</h3>
+        <p id="incoming-file-info">File.txt (20MB)</p>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="receive-progress"></div>
+        </div>
+        <div class="dialog-actions">
+          <!-- Auto-accept logic is preferred for Snapdrop style, but visual feedback is good -->
+          <button id="btn-cancel-receive" class="btn-secondary">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
